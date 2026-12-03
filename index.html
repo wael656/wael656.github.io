@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wael Alshamaly | Desarrollo de Software, Datos y Automatización</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 4.5rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 1.75rem;
+    }
+
+    .subtitle strong {
+      color: var(--text);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 0.98rem;
+    }
+
+    /* Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-badge {
+      background-color: var(--badge-bg);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .skill-box h4 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0 3.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CABECERA -->
+    <header>
+      <span class="status-pill">Disponible para prácticas FCT en Barcelona · Enero 2027</span>
+      <h1>Wael Alshamaly</h1>
+      <p class="subtitle">
+        Estudiante de último curso de <strong>Desarrollo de Aplicaciones Multiplataforma (DAM)</strong> en el Institut TIC de Barcelona. Especializado en <strong>automatización de procesos, gestión de bases de datos y desarrollo de aplicaciones</strong> orientadas a ahorrar tiempo en el día a día.
+      </p>
+      <div class="cta-group">
+        <a href="https://github.com/wael656" target="_blank" rel="noopener" class="btn btn-primary">Ver GitHub</a>
+        <a href="https://macrosuper-v2kt.bolt.host" target="_blank" rel="noopener" class="btn btn-secondary">Demo en vivo: MacroSuper</a>
+        <!-- Sustituye por tu correo o teléfono si quieres botón directo -->
+        <a href="#proyectos" class="btn btn-secondary">Explorar proyectos</a>
+      </div>
+    </header>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <h2>Proyectos destacados</h2>
+      <p class="section-desc">
+        Soluciones prácticas desarrolladas para automatizar tareas repetitivas, digitalizar documentos y estructurar datos.
+      </p>
+
+      <div class="grid">
+        <!-- Proyecto 1 -->
+        <article class="card">
+          <div>
+            <div class="card-tag">App Web &amp; Android · Base de Datos</div>
+            <h3>MacroSuper</h3>
+            <p>
+              Aplicación publicada para comparar productos, precios y valores nutricionales en tiempo real entre distintos supermercados (Mercadona, Carrefour y Lidl), filtrando y calculando totales de forma automática.
+            </p>
+          </div>
+          <div>
+            <div class="tech-list">
+              <span class="tech-badge">Kotlin / Android</span>
+              <span class="tech-badge">Supabase</span>
+              <span class="tech-badge">SQL</span>
+              <span class="tech-badge">Web App</span>
+            </div>
+            <a href="https://macrosuper-v2kt.bolt.host" target="_blank" rel="noopener" class="card-link">Abrir aplicación en vivo →</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article class="card">
+          <div>
+            <div class="card-tag">Digitalización Documental · IA</div>
+            <h3>Escáner OCR de Documentos (DNI)</h3>
+            <p>
+              Herramienta desarrollada en Python capaz de leer imágenes de documentos de identidad y extraer automáticamente los campos clave de texto para agilizar altas, registros y trámites administrativos sin picar datos a mano.
+            </p>
+          </div>
+          <div>
+            <div class="tech-list">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">EasyOCR</span>
+              <span class="tech-badge">Gradio</span>
+              <span class="tech-badge">Visión Artificial</span>
+            </div>
+            <a href="https://github.com/wael656" target="_blank" rel="noopener" class="card-link">Ver código en GitHub →</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article class="card">
+          <div>
+            <div class="card-tag">Automatización de Flujos</div>
+            <h3>Automatización con n8n e IA</h3>
+            <p>
+              Flujo automatizado que recoge entradas desde formularios, procesa peticiones mediante modelos de IA local, consulta APIs externas y envía resultados estructurados sin intervención manual.
+            </p>
+          </div>
+          <div>
+            <div class="tech-list">
+              <span class="tech-badge">n8n</span>
+              <span class="tech-badge">APIs REST</span>
+              <span class="tech-badge">Webhooks</span>
+              <span class="tech-badge">Ollama</span>
+            </div>
+            <a href="https://github.com/wael656" target="_blank" rel="noopener" class="card-link">Ver perfil en GitHub →</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 4 -->
+        <article class="card">
+          <div>
+            <div class="card-tag">Gestión Empresarial &amp; ERP</div>
+            <h3>Gestión Bancaria, Clínica y Módulos Odoo</h3>
+            <p>
+              Aplicaciones en Java para el procesamiento de extractos bancarios y gestión de registros clínicos con arquitectura MVC, además de desarrollo de módulos personalizados en Odoo ERP para control de visitas e inventario.
+            </p>
+          </div>
+          <div>
+            <div class="tech-list">
+              <span class="tech-badge">Java</span>
+              <span class="tech-badge">PostgreSQL / MySQL</span>
+              <span class="tech-badge">Odoo ERP</span>
+              <span class="tech-badge">Docker</span>
+            </div>
+            <a href="https://github.com/wael656" target="_blank" rel="noopener" class="card-link">Ver repositorios →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPETENCIAS -->
+    <section id="stack">
+      <h2>¿En qué puedo aportar desde el primer día?</h2>
+      <p class="section-desc">Perfil técnico versátil orientado a resolver problemas reales en oficina o equipo de desarrollo.</p>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h4>Automatización y Ofimática</h4>
+          <p>Digitalización de procesos repetitivos, extracción de datos (OCR), scripts en Python y flujos conectados con n8n.</p>
+        </div>
+        <div class="skill-box">
+          <h4>Bases de Datos y ERP</h4>
+          <p>Diseño, consultas y mantenimiento en PostgreSQL, MySQL y Supabase, además de personalización de módulos en Odoo.</p>
+        </div>
+        <div class="skill-box">
+          <h4>Desarrollo de Software</h4>
+          <p>Programación orientada a objetos en Java, aplicaciones móviles en Kotlin (Android Studio) e integración de APIs.</p>
+        </div>
+        <div class="skill-box">
+          <h4>Sistemas y Soporte</h4>
+          <p>Entornos Windows y Linux, contenedores Docker, control de versiones con Git/GitHub y resolución ágil de incidencias.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE -->
+    <footer>
+      <p>Wael Alshamaly · Barcelona · <a href="https://github.com/wael656" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">github.com/wael656</a></p>
+    </footer>
+  </div>
+</body>
+</html>
